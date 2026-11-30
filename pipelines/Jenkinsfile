@@ -23,9 +23,10 @@ pipeline {
 
     EMAIL_ADDRESS       = credentials('email_builds')
 
-    CORE_URL_REPO = 'https://github.com/etendosoftware/etendo_core'
+    GITHUB_OWNER  = sh(returnStdout: true, script: 'o=$(git config --get remote.origin.url | sed -E "s#^.*github\\.com[:/]([^/]+)/.*#\\1#"); echo "${o:-etendosoftware}"').trim()
+    CORE_URL_REPO = "https://github.com/${GITHUB_OWNER}/etendo_core"
     CLASSIC_DIR   = 'etendo_core'
-    MODULE_URL    = 'https://github.com/etendosoftware/com.etendoerp.db.extended'
+    MODULE_URL    = "https://github.com/${GITHUB_OWNER}/com.etendoerp.db.extended"
     TOMCAT_URL    = "https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.98/bin/apache-tomcat-9.0.98.tar.gz"
 
     COMMIT_AUTHOR_NAME  = sh(returnStdout: true, script: "git log -1 --pretty=format:'%an'").trim()
@@ -61,7 +62,6 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: jenkins-node-0
-  namespace: jenkins2025
   labels:
     app.kubernetes.io/name: jenkins-node
 spec:
@@ -254,7 +254,7 @@ spec:
                     echo '------------- Cloning DB Extended module -------------'
                     sh """
                     cd modules
-                    git clone https://github.com/etendosoftware/com.etendoerp.db.extended.git
+                    git clone ${MODULE_URL}.git
                     cd com.etendoerp.db.extended
                     git checkout ${GIT_COMMIT}
                     """
@@ -406,7 +406,7 @@ spec:
       steps {
         container('compiler') {
           script {
-            sh "./pipelines/utils/build-update.sh ${REPOSITORY_NAME} ${COMMIT_SUCCESS_STATUS} \"Testing partition/unpartition process\" ${ACCESS_TOKEN} ${GIT_COMMIT} ${BUILD_URL} \"${CONTEXT_BUILD}\""
+            sh "./pipelines/utils/build-update.sh ${REPOSITORY_NAME} ${COMMIT_INPROGRESS_STATUS} \"Testing partition/unpartition process\" ${ACCESS_TOKEN} ${GIT_COMMIT} ${BUILD_URL} \"${CONTEXT_BUILD}\""
             def durationPart
             def durationUnpart
             try {
