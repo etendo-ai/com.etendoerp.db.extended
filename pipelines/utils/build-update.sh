@@ -11,7 +11,7 @@ CONTEXT="$7"
 
 # GitHub API URL
 URI='api.github.com'
-OWNER='etendosoftware'
+OWNER="${GITHUB_OWNER:-etendosoftware}"
 
 # GitHub status URL
 GIT_STATUS_URL="https://$ACCESS_TOKEN:x-oauth-basic@$URI/repos/$OWNER/$REPO_SLUG/statuses/${REVISION}"
