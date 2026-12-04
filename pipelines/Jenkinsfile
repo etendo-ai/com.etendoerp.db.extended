@@ -51,6 +51,7 @@ pipeline {
 
     MAIN_BRANCH    = "main"
     DEVELOP_BRANCH = "develop"
+    ETENDO_AI_CORE_BRANCH = "epic/ETP-3504"
   }
 
   agent { // MARK: - Agent
@@ -207,6 +208,10 @@ spec:
                           }
                           echo "Core has no ${candidate}"
                       }
+                  }
+                  if (env.GITHUB_OWNER == 'etendo-ai' && env.CLASSIC_BRANCH in [env.MAIN_BRANCH, env.DEVELOP_BRANCH]) {
+                      echo "Classic branch ${env.CLASSIC_BRANCH} -> ${env.ETENDO_AI_CORE_BRANCH}"
+                      env.CLASSIC_BRANCH = env.ETENDO_AI_CORE_BRANCH
                   }
                   echo "---------------------- Clonning Classic Repo ----------------------"
                   sh "sudo apt update && sudo apt install -y python3-venv"
