@@ -54,7 +54,7 @@ jobs:
     steps:
       - name: Pending status
         env:
-          GH_TOKEN: ${{ secrets.ETENDOBOT_TOKEN || github.token }}
+          GH_TOKEN: ${{ secrets.ETENDO_AI_BOT_TOKEN || github.token }}
         run: |
           gh api -X POST "repos/${GITHUB_REPOSITORY}/statuses/${COMMIT_SHA}" \
             -f state=pending -f context="$STATUS_CONTEXT" -f description="Running Module Tests" \
@@ -104,7 +104,7 @@ jobs:
           NEXUS_USER: ${{ secrets.NEXUS_USER }}
           NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
           PACKAGES_USER: ${{ secrets.ETENDO_PACKAGES_TOKEN && github.actor || 'EtendoAI-bot' }}
-          PACKAGES_TOKEN: ${{ secrets.ETENDO_PACKAGES_TOKEN || secrets.ETENDOBOT_TOKEN }}
+          PACKAGES_TOKEN: ${{ secrets.ETENDO_PACKAGES_TOKEN || secrets.ETENDO_AI_BOT_TOKEN }}
         run: |
           cat > gradle.properties <<EOF
           context.name=${CONTEXT_NAME}
@@ -188,7 +188,7 @@ jobs:
       - name: Final status
         if: always() && !cancelled()
         env:
-          GH_TOKEN: ${{ secrets.ETENDOBOT_TOKEN || github.token }}
+          GH_TOKEN: ${{ secrets.ETENDO_AI_BOT_TOKEN || github.token }}
           BUILD: ${{ steps.build.outcome }}
           TESTS: ${{ steps.tests.outcome }}
           SONAR: ${{ steps.sonar.outcome }}
